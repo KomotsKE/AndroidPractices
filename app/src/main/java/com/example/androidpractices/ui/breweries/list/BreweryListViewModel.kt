@@ -2,13 +2,13 @@ package com.example.androidpractices.ui.breweries.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.androidpractices.core.ui.toUserMessage
 import com.example.androidpractices.data.cache.FilterBadgeCache
 import com.example.androidpractices.domain.model.BreweryFilters
 import com.example.androidpractices.domain.model.BreweryListItem
 import com.example.androidpractices.domain.repository.FavoritesRepository
 import com.example.androidpractices.domain.repository.FiltersRepository
 import com.example.androidpractices.domain.usecase.GetBreweriesUseCase
-import com.example.androidpractices.ui.common.toUserMessage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow

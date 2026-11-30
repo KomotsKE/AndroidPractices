@@ -15,7 +15,7 @@ import retrofit2.HttpException
 
 /**
  * Сетевая реализация. Работа (запрос, разбор JSON, маппинг) выполняется на [ioDispatcher],
- * любые сбои приходят наружу как [com.example.androidpractices.domain.model.BreweryException].
+ * любые сбои приходят наружу как [com.example.androidpractices.core.common.LoadException].
  */
 class BreweryRepositoryImpl(
     private val api: BreweryApi,

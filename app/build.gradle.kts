@@ -39,6 +39,11 @@ android {
 }
 
 dependencies {
+    // Модули проекта: app собирает их вместе, сами модули про app не знают.
+    implementation(project(":core:common"))
+    implementation(project(":core:ui"))
+    implementation(project(":feature:profile"))
+
     implementation(libs.androidx.core.ktx)
 
     implementation(platform(libs.androidx.compose.bom))
@@ -69,9 +74,6 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
-
-    // Показ фото профиля
-    implementation(libs.coil.compose)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

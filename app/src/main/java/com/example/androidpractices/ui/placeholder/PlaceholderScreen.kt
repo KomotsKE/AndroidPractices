@@ -18,7 +18,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.chuckerteam.chucker.api.Chucker
-import com.example.androidpractices.ui.common.MessageState
+import com.example.androidpractices.core.ui.MessageState
 
 /** Экран-заглушка для вкладок, которые появятся в следующих практиках. */
 @OptIn(ExperimentalMaterial3Api::class)

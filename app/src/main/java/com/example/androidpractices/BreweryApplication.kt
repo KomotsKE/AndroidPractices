@@ -2,12 +2,13 @@ package com.example.androidpractices
 
 import android.app.Application
 import com.example.androidpractices.di.ServiceLocator
-import com.example.androidpractices.notifications.ClassReminderNotifier
+import com.example.androidpractices.feature.profile.di.ProfileComponent
 
 class BreweryApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         ServiceLocator.init(this)
-        ClassReminderNotifier.createChannel(this)
+        // Модуль профиля собирает свои зависимости сам и создаёт канал уведомлений.
+        ProfileComponent.init(this)
     }
 }

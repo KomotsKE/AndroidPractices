@@ -24,3 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "AndroidPractices"
 include(":app")
+include(":core:common")
+include(":core:ui")
+include(":feature:profile")

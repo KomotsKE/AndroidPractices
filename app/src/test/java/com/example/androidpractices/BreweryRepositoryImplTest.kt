@@ -1,9 +1,9 @@
 package com.example.androidpractices
 
+import com.example.androidpractices.core.common.LoadException
 import com.example.androidpractices.data.remote.BreweryApi
 import com.example.androidpractices.data.remote.BreweryDto
 import com.example.androidpractices.data.repository.BreweryRepositoryImpl
-import com.example.androidpractices.domain.model.BreweryException
 import com.example.androidpractices.domain.model.BreweryType
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -94,8 +94,8 @@ class BreweryRepositoryImplTest {
 
         val error = runCatching { repo(api).getBrewery("1") }.exceptionOrNull()
 
-        assertTrue(error is BreweryException.Server)
-        assertEquals(500, (error as BreweryException.Server).code)
+        assertTrue(error is LoadException.Server)
+        assertEquals(500, (error as LoadException.Server).code)
     }
 
     @Test
@@ -106,8 +106,8 @@ class BreweryRepositoryImplTest {
         val e1 = runCatching { repo(offline).getBreweries(1, 10) }.exceptionOrNull()
         val e2 = runCatching { repo(slow).getBreweries(1, 10) }.exceptionOrNull()
 
-        assertTrue(e1 is BreweryException.NoConnection)
-        assertTrue(e2 is BreweryException.Timeout)
+        assertTrue(e1 is LoadException.NoConnection)
+        assertTrue(e2 is LoadException.Timeout)
     }
 
     @Test

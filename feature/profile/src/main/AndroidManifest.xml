@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Всё, что нужно профилю, объявлено здесь и попадает в приложение при слиянии манифестов. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Скачивание резюме по ссылке. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Точное время напоминания о паре: до Android 13 — SCHEDULE_EXACT_ALARM, дальше USE_EXACT_ALARM. -->
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <!-- Камера необязательна: без неё приложение ставится, а профиль работает с галереей. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <application>
+        <receiver
+            android:name="com.example.androidpractices.feature.profile.notifications.ClassReminderReceiver"
+            android:exported="false" />
+
+        <!-- Снимки камеры и скачанное резюме отдаются другим приложениям через content://. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>
