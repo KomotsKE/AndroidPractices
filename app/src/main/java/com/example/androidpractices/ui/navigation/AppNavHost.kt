@@ -18,6 +18,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.navArgument
+import com.example.androidpractices.feature.profile.navigation.profileGraph
 import com.example.androidpractices.ui.breweries.detail.BreweryDetailRoute
 import com.example.androidpractices.ui.breweries.list.BreweryListRoute
 import com.example.androidpractices.ui.favorites.FavoritesRoute
@@ -99,6 +100,8 @@ fun AppNavHost(
                 comingIn = "Скоро",
             )
         }
+
+        profileGraph(navController)
     }
 }
 

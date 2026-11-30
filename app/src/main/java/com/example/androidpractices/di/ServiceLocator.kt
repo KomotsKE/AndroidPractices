@@ -31,6 +31,7 @@ private val Context.filtersDataStore: DataStore<Preferences> by preferencesDataS
 
 /**
  * Простейший DI: единственные экземпляры зависимостей на весь процесс.
+ * Зависимости профиля живут в модуле :feature:profile (ProfileComponent).
  * [init] вызывается из [com.example.androidpractices.BreweryApplication].
  */
 object ServiceLocator {

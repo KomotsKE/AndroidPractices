@@ -3,13 +3,16 @@ package com.example.androidpractices.ui.navigation
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SportsBar
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SportsBar
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.example.androidpractices.feature.profile.navigation.ProfileDestinations
 
 object Routes {
     const val ARG_BREWERY_ID = "breweryId"
@@ -29,6 +32,8 @@ object Routes {
 
     const val MAP = "map"
     const val SETTINGS = "settings"
+
+    // Вкладка «Профиль» — граф из модуля :feature:profile, см. ProfileDestinations.
 }
 
 /** Вкладки нижней навигации. */
@@ -68,5 +73,12 @@ enum class TopLevelDestination(
         label = "Настройки",
         selectedIcon = Icons.Rounded.Settings,
         unselectedIcon = Icons.Outlined.Settings,
+    ),
+    PROFILE(
+        route = ProfileDestinations.GRAPH,
+        startRoute = ProfileDestinations.START,
+        label = "Профиль",
+        selectedIcon = Icons.Rounded.Person,
+        unselectedIcon = Icons.Outlined.Person,
     ),
 }

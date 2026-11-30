@@ -1,4 +1,4 @@
-package com.example.androidpractices.ui.common
+package com.example.androidpractices.core.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

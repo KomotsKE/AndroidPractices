@@ -25,9 +25,9 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.androidpractices.core.ui.MessageState
 import com.example.androidpractices.di.ServiceLocator
 import com.example.androidpractices.ui.common.BreweryCard
-import com.example.androidpractices.ui.common.MessageState
 
 @Composable
 fun FavoritesRoute(

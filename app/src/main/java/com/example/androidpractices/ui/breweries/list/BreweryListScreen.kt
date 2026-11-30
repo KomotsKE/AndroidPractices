@@ -54,9 +54,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -70,12 +70,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.androidpractices.core.ui.MessageState
+import com.example.androidpractices.di.ServiceLocator
 import com.example.androidpractices.domain.model.BreweryFilters
 import com.example.androidpractices.domain.model.BreweryListItem
 import com.example.androidpractices.domain.model.BreweryType
-import com.example.androidpractices.di.ServiceLocator
 import com.example.androidpractices.ui.common.BreweryCard
-import com.example.androidpractices.ui.common.MessageState
 import com.example.androidpractices.ui.common.style
 import com.example.androidpractices.ui.theme.AndroidPracticesTheme
 

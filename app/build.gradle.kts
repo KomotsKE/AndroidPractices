@@ -39,6 +39,11 @@ android {
 }
 
 dependencies {
+    // Модули проекта: app собирает их вместе, сами модули про app не знают.
+    implementation(project(":core:common"))
+    implementation(project(":core:ui"))
+    implementation(project(":feature:profile"))
+
     implementation(libs.androidx.core.ktx)
 
     implementation(platform(libs.androidx.compose.bom))

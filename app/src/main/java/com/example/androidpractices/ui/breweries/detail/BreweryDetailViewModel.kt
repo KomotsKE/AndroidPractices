@@ -3,11 +3,11 @@ package com.example.androidpractices.ui.breweries.detail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.androidpractices.core.common.LoadException
+import com.example.androidpractices.core.ui.toUserMessage
 import com.example.androidpractices.domain.model.Brewery
-import com.example.androidpractices.domain.model.BreweryException
-import com.example.androidpractices.domain.usecase.GetBreweryDetailsUseCase
 import com.example.androidpractices.domain.repository.FavoritesRepository
-import com.example.androidpractices.ui.common.toUserMessage
+import com.example.androidpractices.domain.usecase.GetBreweryDetailsUseCase
 import com.example.androidpractices.ui.navigation.Routes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -99,7 +99,7 @@ class BreweryDetailViewModel(
                 throw e
             } catch (e: Exception) {
                 // Нет сети, но пивоварня в избранном — показываем сохранённую копию.
-                val cached = if (e is BreweryException.NoConnection || e is BreweryException.Timeout) {
+                val cached = if (e is LoadException.NoConnection || e is LoadException.Timeout) {
                     favoritesRepository.get(breweryId)
                 } else {
                     null
